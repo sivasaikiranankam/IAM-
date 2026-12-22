@@ -26,7 +26,7 @@ pipeline {
                              allowEmptyArchive: true
 
             emailext(
-                to: 'sivaankam2129@gmail.com',
+           
                 subject: "IAM Automation - Build ${currentBuild.currentResult}",
                 mimeType: 'text/html',
                 body: """
