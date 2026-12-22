@@ -22,10 +22,12 @@ pipeline {
 
     post {
         always {
+
             archiveArtifacts artifacts: 'target/cucumber-reports/*, target/screenshots/*',
                              allowEmptyArchive: true
 
             emailext(
+                to: '$DEFAULT_RECIPIENTS',
            
                 subject: "IAM Automation - Build ${currentBuild.currentResult}",
                 mimeType: 'text/html',
