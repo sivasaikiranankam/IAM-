@@ -22,8 +22,26 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'target/cucumber-reports/**, target/screenshots/**',
+            archiveArtifacts artifacts: 'target/cucumber-reports/*, target/screenshots/*',
                              allowEmptyArchive: true
+
+            emailext(
+                to: 'sivaankam2129@gmail.com',
+                subject: "IAM Automation - Build ${currentBuild.currentResult}",
+                mimeType: 'text/html',
+                body: """
+                    <h2>IAM Automation Build Notification</h2>
+
+                    <p><b>Project:</b> ${env.JOB_NAME}</p>
+                    <p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
+                    <p><b>Build Status:</b> ${currentBuild.currentResult}</p>
+
+                    <p><b>Build URL:</b>
+                    <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
+
+                    <p>Regards,<br/>Jenkins Automation</p>
+                """
+            )
         }
     }
 }
